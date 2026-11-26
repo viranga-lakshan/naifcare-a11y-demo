@@ -19,7 +19,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html a11y-fixes.css demo.js robots.txt .nojekyll _site/
+          cp index.html a11y-fixes.css demo.js swiper-bundle.min.js axiom-logo.png robots.txt .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

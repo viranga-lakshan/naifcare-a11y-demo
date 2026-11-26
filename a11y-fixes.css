@@ -1,16 +1,19 @@
-/* Independent accessibility demo by Team Axio Global. Targeted patches only; layout, text and images are untouched.
+/* Independent accessibility demo by Axiom Global. Targeted patches only; layout, text and images are untouched.
    Every rule is scoped to html[data-fixes="on"], so adding ?fixes=off shows the page exactly as the live site renders it. */
 
 /* ---- demo banner (not part of the original page) ---- */
-.axio-demo-banner{position:relative;z-index:100000;background:#10151a;color:#fff;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 16px;text-align:center}
-.axio-demo-banner strong{font-weight:700}
-.axio-demo-banner a{color:#9fe8d6;text-decoration:underline;text-underline-offset:3px;margin-inline-start:10px;white-space:nowrap}
-.axio-demo-banner a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.axio-demo-banner .state{display:inline-block;margin-inline-start:12px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#1f6f5c}
-html[data-fixes="off"] .axio-demo-banner .state{background:#8a3b2f}
+.axiom-demo-banner{position:relative;z-index:100000;background:#10151a;color:#fff;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:10px 16px;text-align:center}
+.axiom-demo-banner strong{font-weight:700}
+.axiom-demo-banner img.logo{width:22px;height:22px;vertical-align:-6px;margin-inline-end:8px;border-radius:5px}
+.axiom-demo-banner a{color:#9fe8d6;text-decoration:underline;text-underline-offset:3px;margin-inline-start:10px;white-space:nowrap}
+.axiom-demo-banner a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.axiom-demo-banner .state{display:inline-block;margin-inline-start:12px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#1f6f5c}
+html[data-fixes="off"] .axiom-demo-banner .state{background:#8a3b2f}
 
 /* ---- static-snapshot support (identical in both modes): the original's scripts that reveal menu cards are replaced by plain CSS ---- */
 .mega-menu .promotion-item{opacity:1 !important;transform:none !important}
+.axiom-teaser{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:9998;writing-mode:vertical-rl;background:#3f5ba8;color:#fff;border:0;border-radius:14px 0 0 14px;padding:22px 10px;font-weight:600;font-size:15px;line-height:1;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.axiom-teaser:focus-visible{outline:3px solid #0b2f27;outline-offset:2px}
 .mega-menu img{opacity:1 !important}
 
 /* ============ FIX 1: colour contrast (WCAG 1.4.3 / 1.4.11) ============ */
@@ -19,10 +22,8 @@ html[data-fixes="on"] .announcement-bar__text,
 html[data-fixes="on"] .announcement-bar__text *{color:#0b2f27 !important}
 html[data-fixes="on"] .announcement-bar .swiper-button,
 html[data-fixes="on"] .announcement-bar .swiper-button svg{color:#0b2f27 !important}
-/* 1b. hero text sits on a deep-teal card so white text reaches 4.5:1 without changing the photo or layout */
-html[data-fixes="on"] .slideshow__text{position:relative;isolation:isolate}
-html[data-fixes="on"] .slideshow__text::before{content:"";position:absolute;z-index:-1;inset:-24px -70px;pointer-events:none;border-radius:28px;
-  background:rgba(7,64,52,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* 1b. hero text sits on a deep-teal card (inside the slide) so white text reaches 4.5:1 without changing the photo */
+html[data-fixes="on"] .slideshow__text{background:rgba(7,64,52,.92);padding:24px 42px 28px;border-radius:26px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:min(100%,760px);margin-inline:auto}
 /* 1c. product badges: white on #009b86 was 3.48:1 */
 html[data-fixes="on"] .f-badge--new{background-color:#00786a !important}
 /* 1d. cookie banner: #009b86 text/buttons on white was 3.48:1 */
@@ -42,3 +43,12 @@ html[data-fixes="on"] .custom-card button:focus-visible{outline:3px solid #000 !
 /* ============ FIX 3: discount popup behaves like a real modal dialog (WCAG 2.4.3, 2.4.11, 3.1.2) ============ */
 /* behaviour lives in demo.js: focus moves in, the page behind is inert, Esc closes and returns focus, Dutch text gets lang="nl" */
 html[data-fixes="on"] [role=dialog][aria-label^="Schrijf"]:focus{outline:none}
+
+/* ============ FIX 4: carousel arrows are real buttons with a visible focus ring; pause control for autoplay (WCAG 2.1.1, 4.1.2, 2.2.2) ============ */
+html[data-fixes="on"] button.swiper-button{background:none;border:0;padding:0;cursor:pointer;color:inherit}
+html[data-fixes="on"] .swiper-button:focus-visible,html[data-fixes="on"] .axiom-pause:focus-visible,html[data-fixes="on"] .swiper-btn-prev:focus-visible,html[data-fixes="on"] .swiper-btn-next:focus-visible{outline:3px solid #0b2f27 !important;outline-offset:3px !important;box-shadow:0 0 0 3px #fff}
+.axiom-pause{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1.5px solid #0b2f27;background:#fff;color:#0b2f27;cursor:pointer;padding:0}
+.axiom-pause.in-announcement{position:absolute;inset-inline-end:104px;top:50%;transform:translateY(-50%);z-index:5;width:28px;height:28px}
+.axiom-pause.in-hero{margin:8px auto 0;display:flex}
+
+@media (max-width:600px){.axiom-demo-banner{font-size:11.5px;padding:7px 10px;line-height:1.35}.axiom-demo-banner img.logo{width:18px;height:18px;vertical-align:-4px}.axiom-demo-banner .state{margin-inline-start:6px;font-size:10.5px;padding:1px 7px}.axiom-demo-banner a{margin-inline-start:6px}}
